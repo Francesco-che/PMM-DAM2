@@ -1,4 +1,5 @@
 import 'User.dart';
+import 'GPSLocation.dart';
 
 abstract class Vehiculo with GPSLocation {
   String id;
