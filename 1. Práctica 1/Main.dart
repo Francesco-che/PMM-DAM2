@@ -4,11 +4,10 @@
  * Práctica 1 - Bases de Dart
  */
 
-import 'Coche.dart';
-import 'Patinete.dart';
-import 'User.dart';
-import 'Vehiculo.dart';
-import 'GPSLocation.dart';
+import 'Vehiculos/Coche.dart';
+import 'Vehiculos/Patinete.dart';
+import 'User/User.dart';
+import 'Vehiculos/Vehiculo.dart';
 
 void main() {
   List<Vehiculo> flota = [

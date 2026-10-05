@@ -1,5 +1,5 @@
-import 'User.dart';
-import 'GPSLocation.dart';
+import '../User/User.dart';
+import '../mixins/GPSLocation.dart';
 
 abstract class Vehiculo with GPSLocation {
   String id;

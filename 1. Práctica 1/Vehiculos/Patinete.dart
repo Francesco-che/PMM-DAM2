@@ -1,5 +1,5 @@
 import 'Vehiculo.dart';
-import 'User.dart';
+import '../User/User.dart';
 
 class Patinete extends Vehiculo {
   int velocidadMaxima;

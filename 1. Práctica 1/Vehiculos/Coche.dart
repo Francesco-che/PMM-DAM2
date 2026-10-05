@@ -1,4 +1,4 @@
-import 'User.dart';
+import '../User/User.dart';
 import 'Vehiculo.dart';
 
 class Coche extends Vehiculo {
