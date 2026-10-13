@@ -10,7 +10,7 @@ final _icons = <String, IconData>{
   'list': Icons.format_list_bulleted_rounded,
 };
 
-Icon getIcon(String nomIcona, {Color color = Colors.deepPurple}) {
+Icon getIcon(String nomIcona, {Color color = Colors.lightBlue}) {
   return Icon(
     _icons[nomIcona] ?? Icons.extension_off_rounded,
     color: color,

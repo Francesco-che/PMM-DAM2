@@ -25,7 +25,7 @@ class _SliderScreenState extends State<SliderScreen> {
           ),
           CheckboxListTile(
             title: const Text('Bloquejar Slider amb Checkbox'),
-            activeColor: Colors.deepPurple,
+            activeColor: Colors.lightBlue,
             value: _bloquejarCheck,
             onChanged: (val) => setState(() => _bloquejarCheck = val ?? false),
           ),
@@ -37,7 +37,7 @@ class _SliderScreenState extends State<SliderScreen> {
 
   Widget _crearSlider() {
     return Slider(
-      activeColor: Colors.deepPurple,
+      activeColor: Colors.lightBlue,
       value: _valorSlider,
       min: 10.0,
       max: 300.0,
