@@ -6,6 +6,8 @@ void main() {
 }
 
 class MiApp extends StatelessWidget {
+  const MiApp({super.key});
+
   @override
   Widget buildContext(context) {
     return MaterialApp(

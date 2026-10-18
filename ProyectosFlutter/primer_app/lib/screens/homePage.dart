@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 class HomePage extends StatelessWidget {
   final estil = TextStyle(fontSize: 20);
   int contador = 0;
+
+  HomePage({super.key});
   
   @override
 
