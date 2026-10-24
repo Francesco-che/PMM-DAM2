@@ -1,0 +1,19 @@
+# Flutter / Dart
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Android / Gradle
+**/.gradle/
+**/local.properties
+
+# Archivos pesados y binarios
+*.apk
+*.aab
+*.so
+*.zip
+
+# Editores
+**/.idea/
+**/*.iml
