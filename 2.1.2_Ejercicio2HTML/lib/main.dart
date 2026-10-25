@@ -1,8 +1,11 @@
+import 'package:exercici_2_desde_cero/routes/routes.dart';
 import 'package:exercici_2_desde_cero/screens/alert_page_screen.dart';
 import 'package:exercici_2_desde_cero/screens/animated_container_screen.dart';
 import 'package:exercici_2_desde_cero/screens/avatar_page.dart';
 import 'package:exercici_2_desde_cero/screens/card_screen.dart';
 import 'package:exercici_2_desde_cero/screens/inputs_screen.dart';
+import 'package:exercici_2_desde_cero/screens/listview_screen.dart';
+import 'package:exercici_2_desde_cero/screens/slider_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:exercici_2_desde_cero/screens/home_page.dart';
 
@@ -17,14 +20,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Components',
       initialRoute: '/',
-      routes: <String, WidgetBuilder>{
-        '/': (BuildContext context) => const HomePage(),
-        'alert': (BuildContext context) => const AlertPage(),
-        'avatar': (BuildContext context) => const AvatarPage(),
-        'card': (BuildContext context) => const CardScreen(),
-        'animatedContainer': (BuildContext context) => const AnimatedContainerScreen(),
-        'inputs': (BuildContext context) => const InputsScreen(),
-      },
+      routes: getRoutes(),
       // Se ejecuta si el usuario intenta ir a una ruta que NO está definida arriba
       onGenerateRoute: (RouteSettings settings) {
         print('Navegando a ruta no definida: ${settings.name}');

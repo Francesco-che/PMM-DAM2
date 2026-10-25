@@ -42,7 +42,7 @@ class AlertPage extends StatelessWidget {
       body: Center(
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color.fromARGB(255, 255, 143, 15),
+            backgroundColor: const Color.fromARGB(255, 3, 48, 172),
             foregroundColor: Colors.white,
             shape: const StadiumBorder(),
           ),

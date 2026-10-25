@@ -40,7 +40,7 @@ List<Widget> _crearElementsCurt() {
           leading: Icon(
             Icons.star,
             size: 30.0,
-            color: Colors.amber,
+            color: const Color.fromARGB(255, 3, 48, 172),
           ),
           trailing: Icon(Icons.alarm),
           onTap: () {

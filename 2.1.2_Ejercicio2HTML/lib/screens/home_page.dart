@@ -50,7 +50,7 @@ class HomePage extends StatelessWidget {
       final widgetTemp = ListTile(
         title: Text(element['texte'].toString()), 
         leading: getIcon(element['icona']), // Carga el icono dinámico desde el JSON
-        trailing: const Icon(Icons.keyboard_arrow_right, color: const Color.fromARGB(255, 255, 143, 15),),
+        trailing: const Icon(Icons.keyboard_arrow_right, color: const Color.fromARGB(255, 3, 48, 172),),
         onTap: () {
           Navigator.pushNamed(context, element['ruta']);
         },
