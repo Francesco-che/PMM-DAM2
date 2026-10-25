@@ -1,4 +1,5 @@
 import 'package:exercici_2_desde_cero/screens/alert_page_screen.dart';
+import 'package:exercici_2_desde_cero/screens/animated_container_screen.dart';
 import 'package:exercici_2_desde_cero/screens/avatar_page.dart';
 import 'package:exercici_2_desde_cero/screens/card_screen.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class MyApp extends StatelessWidget {
         'alert': (BuildContext context) => const AlertPage(),
         'avatar': (BuildContext context) => const AvatarPage(),
         'card': (BuildContext context) => const CardScreen(),
+        'animatedContainer': (BuildContext context) => const AnimatedContainerScreen(),
       },
       // Se ejecuta si el usuario intenta ir a una ruta que NO está definida arriba
       onGenerateRoute: (RouteSettings settings) {

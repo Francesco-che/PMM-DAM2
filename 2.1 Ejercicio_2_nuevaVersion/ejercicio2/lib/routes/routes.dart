@@ -1,6 +1,6 @@
 
-import 'package:ejercicio2/screens/alert_page.dart';
-import 'package:ejercicio2/screens/avatar_page.dart';
+import 'package:ejercicio2/screens/alert_page_screen.dart';
+import 'package:ejercicio2/screens/avatar_screen.dart';
 import 'package:ejercicio2/screens/home_page.dart';
 import 'package:flutter/material.dart';
 

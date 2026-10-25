@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class HomePageTemp extends StatelessWidget {
 final elements = ['Element 1', 'Element 2', 'Element 3', 'Element 4'];
 
-  const HomePageTemp({super.key});
+HomePageTemp({super.key});
 
   //const HomePageTemp({super.key});
   @override

@@ -11,6 +11,6 @@ final _icons = <String, IconData>{
 Icon getIcon(String nomIcona) {
   return Icon(
     _icons[nomIcona] ?? Icons.folder_open, // Icono por defecto por si la clave no existe
-    color: Colors.blue,
+    color: const Color.fromARGB(255, 255, 143, 15),
   );
 }

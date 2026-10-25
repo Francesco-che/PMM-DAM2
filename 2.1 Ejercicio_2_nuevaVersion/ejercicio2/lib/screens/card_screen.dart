@@ -29,7 +29,7 @@ class CardScreen extends StatelessWidget {
       child: Column(
         children: [
           const ListTile(
-            leading: Icon(Icons.photo_album, color: Colors.blue),
+            leading: Icon(Icons.photo_album, color: Color.fromARGB(255, 247, 142, 5)),
             title: Text('Títol de la targeta'),
             subtitle: Text('Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s.'),
           ),
