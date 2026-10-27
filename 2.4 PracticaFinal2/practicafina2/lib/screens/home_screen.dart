@@ -59,7 +59,7 @@ class _HomePageState extends State<HomePage> {
                 });
               }
             },
-            child: const Text('Edit Profile'), // <-- Te faltaba el texto del botón
+            child: const Text('Edit Profile'),
           ),
           ElevatedButton(
             onPressed: () {
