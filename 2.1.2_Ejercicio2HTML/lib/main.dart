@@ -1,13 +1,7 @@
-import 'package:exercici_2_desde_cero/routes/routes.dart';
-import 'package:exercici_2_desde_cero/screens/alert_page_screen.dart';
-import 'package:exercici_2_desde_cero/screens/animated_container_screen.dart';
-import 'package:exercici_2_desde_cero/screens/avatar_page.dart';
-import 'package:exercici_2_desde_cero/screens/card_screen.dart';
-import 'package:exercici_2_desde_cero/screens/inputs_screen.dart';
-import 'package:exercici_2_desde_cero/screens/listview_screen.dart';
-import 'package:exercici_2_desde_cero/screens/slider_screen.dart';
+import 'routes/routes.dart';
+import 'screens/alert_page_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:exercici_2_desde_cero/screens/home_page.dart';
+
 
 void main() => runApp(const MyApp());
 
