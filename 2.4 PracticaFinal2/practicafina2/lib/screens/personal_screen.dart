@@ -48,7 +48,65 @@ class _PersonalScreenState extends State<PersonalScreen> {
       appBar: AppBar(
         title: const Text('Francesco - Edit Profile'), 
       ),
-      body: Container(), // De momento vacío
-    );
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(18.0),
+          child: Column(
+            children: [
+              TextField(
+                controller: _firstNameController,
+                decoration: const InputDecoration(
+                  labelText: 'First Name',
+                  border: OutlineInputBorder(gapPadding: 4.0)
+                  ),
+              ),
+
+              TextField(
+                controller: _lastNameController,
+                decoration: const InputDecoration(
+                  labelText: 'Last Name',
+                  border: OutlineInputBorder()),
+                  ),
+
+              TextField(
+                controller: _emailController,
+                decoration: const InputDecoration(
+                  labelText: 'Email Address',
+                  border: OutlineInputBorder()),
+              ),
+
+              TextField(
+                controller: _passwordController,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  border: OutlineInputBorder()),
+                obscureText: true,
+              ),
+
+              TextField(
+                controller: _dobController,
+                decoration: const InputDecoration(
+                  labelText: 'Date of Birth',
+                  border: OutlineInputBorder()),
+                readOnly: true,
+                onTap: () async {
+                  DateTime? pickedDate = await showDatePicker(
+                    context: context,
+                    initialDate: _selectedDate,
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime.now(),
+                  );
+                  if (pickedDate != null) {
+                    setState(() {
+                      _selectedDate = pickedDate;
+                      _dobController.text = "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}";
+                    });
+                  }
+                },
+              ),
+            ],
+          )
+      )
+    ));
   }
 }
