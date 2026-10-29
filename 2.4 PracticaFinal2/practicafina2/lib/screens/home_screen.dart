@@ -37,9 +37,9 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 children: [
-                  Text('Nombre Completo: ${persona1.firstName} ${persona1.lastName}'),
-                  Text('Correo Electrónico: ${persona1.emailAdress}'),
-                  Text('Fecha de Nacimiento: ${persona1.dateOfBirth.toLocal()}'.split(' ')[0]),
+                  Text('Full Name: ${persona1.firstName} ${persona1.lastName}'),
+                  Text('Email: ${persona1.emailAdress}'),
+                  Text('Birth Date: ${persona1.dateOfBirth.toLocal()}'.split(' ')[0]),
                 ],
               ),
             ),
