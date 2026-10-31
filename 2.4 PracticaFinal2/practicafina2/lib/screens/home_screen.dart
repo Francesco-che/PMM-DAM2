@@ -30,49 +30,50 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('DevProfile M3')),
-      body: Column(
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  Text('Full Name: ${persona1.firstName} ${persona1.lastName}'),
-                  Text('Email: ${persona1.emailAdress}'),
-                  Text('Birth Date: ${persona1.dateOfBirth.toLocal()}'.split(' ')[0]),
-                ],
+      body: Center(
+        child: Column(
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    Text('Full Name: ${persona1.firstName} ${persona1.lastName}'),
+                    Text('Email: ${persona1.emailAdress}'),
+                    Text('Birth Date: ${persona1.dateOfBirth.toLocal().toString().split(' ')[0]}'),
+                    
+                  ],
+                ),
               ),
             ),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              // 1. Navegar usando MaterialPageRoute y le pasas tu objeto persona1
-              final resultado = await Navigator.push( context, MaterialPageRoute(
-                  builder: (context) => PersonalScreen(persona: persona1),
-                ),
-              );
+            ElevatedButton(
+              onPressed: () async {
+                final resultado = await Navigator.push( context, MaterialPageRoute(
+                    builder: (context) => PersonalScreen(persona: persona1),
+                  ),
+                );
 
-              // 2. Si vuelves guardando (resultado no es nulo), actualizas el estado
-              if (resultado != null) {
-                setState(() {
-                  persona1 = resultado;
-                });
-              }
-            },
-            child: const Text('Edit Profile'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const WidgetScreen(),
-                ),
-              );
-            },
-            child: const Text('Explore Widget Showcase'),
-          ),
-        ],
+                if (resultado != null) {
+                  setState(() {
+                    persona1 = resultado;
+                  });
+                }
+              },
+              child: const Text('Edit Profile'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const WidgetScreen(),
+                  ),
+                );
+              },
+              child: const Text('Explore Widget Showcase'),
+            ),
+          ],
+      )
       )
     );
   }
