@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -5,13 +7,13 @@ import 'package:flutter/cupertino.dart';
 * Esat es una clase StatefulWidget porque tiene widgets interactivos, como el Slider y el CupertinoDatePicker, que permiten al usuario cambiar el estado de la pantalla.
 * Elegí 3 widgets, de la documentacion de flutter (https://docs.flutter.dev/ui/widgets/interaction)
 
-* Transform: 
+* Transform: Un contenedor que anima de forma automática y fluida cualquier cambio en sus propiedades (como tamaño, color o bordes) durante un tiempo predefinido, sin necesitar controladores de animación manuales.
 (https://api.flutter.dev/flutter/widgets/Transform-class.html)
 
-* Cupertino DatePicker: 
+* CupertinoDatePicker: Un selector de fechas interactivo con el diseño visual nativo de iOS (en formato de carrete deslizable) que permite al usuario ajustar los valores de tiempo de forma táctil.
 (https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoDatePicker-class.html)
 
-* Badge: 
+* Badge: Un indicador visual que se superpone a otro componente interactivo (como un botón o icono) para mostrar estados, alertas o contadores de notificaciones. 
 (https://pub.dev/documentation/material_ui/latest/material_ui/Badge-class.html)
 */
 
@@ -28,11 +30,6 @@ class _WidgetScreenState extends State<WidgetScreen> {
 
   int _indiceActual = 0;
 
-  final List<Widget> _vistas = [
-    // Vista 0: El SizedBox con tu CupertinoDatePicker
-    // Vista 1: El Transform con su Slider
-    // Vista 2: El ListView.builder con tu Dismissible
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -40,16 +37,20 @@ class _WidgetScreenState extends State<WidgetScreen> {
       appBar: AppBar(title: const Text('Widgets Interactivos')),
       body: Column(
         children: [
-          Transform.rotate(
-            angle: _rotacion,
-            child: const Icon(Icons.star, size: 50, color: Colors.deepPurple),
+          SizedBox(height: 40.0),
+          ColoredBox(
+            color: Colors.black,
+            child: Transform(
+              alignment: Alignment.topRight,
+              transform: Matrix4.skewY(0.3)..rotateZ(-math.pi / 12.0),
+              child: Container(
+                padding: const EdgeInsets.all(15.0),
+                color: const Color(0xFFE8581C),
+                child: const Text('SE VENDE!!!', style: TextStyle(color: Colors.white, fontSize: 20.0)),
+              ),
+            ),
           ),
-          Slider(
-            value: _rotacion,
-            min: 0,
-            max: 6.28, // 360 grados en radianes
-            onChanged: (valor) => setState(() => _rotacion = valor),
-          ),
+          SizedBox(height: 40.0),
           SizedBox(
             height: 150,
             child: CupertinoDatePicker(
@@ -60,7 +61,8 @@ class _WidgetScreenState extends State<WidgetScreen> {
               },
             ),
           ),
-          Badge(
+          SizedBox(height: 40.0),
+          Badge( // al presionar el boton del icono, se muestra una snackbar con un mensaje
             label: const Text('2'),
             child: IconButton(
               icon: const Icon(Icons.notifications),
