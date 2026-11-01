@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:practicafina2/models/Persona.dart';
 import 'package:practicafina2/screens/personal_screen.dart';
 import 'package:practicafina2/screens/widget_screen.dart';
+import 'package:practicafina2/widgets/profile_card.dart';
 
 /*
   Esta clase usa StatefulWidget porque va a mostrar informacion actualizada de Personas.
@@ -33,42 +34,7 @@ class _HomePageState extends State<HomePage> {
       body: Center(
         child: Column(
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        text: 'Full Name: ',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                        children: [
-                          TextSpan(text: '${persona1.firstName} ${persona1.lastName}', style: const TextStyle(fontWeight: FontWeight.normal)),
-                        ],
-                      ),
-                    ),
-                    Text.rich(
-                      TextSpan(
-                        text: 'Email: ',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                        children: [
-                          TextSpan(text: persona1.emailAdress, style: const TextStyle(fontWeight: FontWeight.normal)),
-                        ],
-                      ),
-                    ),
-                    Text.rich(
-                      TextSpan(
-                        text: 'Birth Date: ',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                        children: [
-                          TextSpan(text: persona1.dateOfBirth.toLocal().toString().split(' ')[0], style: const TextStyle(fontWeight: FontWeight.normal)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            ProfileCard(persona1: persona1),
             ElevatedButton(
               onPressed: () async {
                 final resultado = await Navigator.push( context, MaterialPageRoute(

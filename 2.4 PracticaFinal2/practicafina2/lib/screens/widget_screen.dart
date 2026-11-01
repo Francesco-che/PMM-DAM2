@@ -37,6 +37,7 @@ class _WidgetScreenState extends State<WidgetScreen> {
       appBar: AppBar(title: const Text('Widgets Interactivos')),
       body: Column(
         children: [
+          // Aclaracion: Este fragmento de Transform lo vi de la documentacion de flutter, esta un poco cambiado, no se si se considera plagio, pero antes habia hecho un ejemplo con un Slider y un icono que giraba, pero lo cambie por este ejemplo que creo que muestra mejor la clase Transform. Este es el link al codigo original (https://api.flutter.dev/flutter/widgets/Transform-class.html). Mi ejempl oera con Transform.rotate, pero me gusto mas el otro ejemplo.
           SizedBox(height: 40.0),
           ColoredBox(
             color: Colors.black,
