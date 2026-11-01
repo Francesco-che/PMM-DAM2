@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:practicafina2/routes/app_routes.dart';
 import 'package:practicafina2/screens/home_screen.dart';
 
 void main() {
@@ -15,6 +16,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.deepPurple,
       ),
       home: HomePage(),
+      routes: getAppRoutes(),
     );
   }
 }
