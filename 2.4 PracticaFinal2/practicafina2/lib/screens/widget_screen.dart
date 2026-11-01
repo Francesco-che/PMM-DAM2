@@ -61,6 +61,10 @@ class _WidgetScreenState extends State<WidgetScreen> {
               },
             ),
           ),
+          Container(
+            padding: const EdgeInsets.all(16.0),
+            child: Text('Fecha seleccionada: ${_fecha.day}/${_fecha.month}/${_fecha.year}'),
+          ),
           SizedBox(height: 40.0),
           Badge( // al presionar el boton del icono, se muestra una snackbar con un mensaje
             label: const Text('2'),
