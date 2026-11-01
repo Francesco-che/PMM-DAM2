@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
                         text: 'Email: ',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                         children: [
-                          TextSpan(text: '${persona1.emailAdress}', style: const TextStyle(fontWeight: FontWeight.normal)),
+                          TextSpan(text: persona1.emailAdress, style: const TextStyle(fontWeight: FontWeight.normal)),
                         ],
                       ),
                     ),
@@ -61,7 +61,7 @@ class _HomePageState extends State<HomePage> {
                         text: 'Birth Date: ',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                         children: [
-                          TextSpan(text: '${persona1.dateOfBirth.toLocal().toString().split(' ')[0]}', style: const TextStyle(fontWeight: FontWeight.normal)),
+                          TextSpan(text: persona1.dateOfBirth.toLocal().toString().split(' ')[0], style: const TextStyle(fontWeight: FontWeight.normal)),
                         ],
                       ),
                     ),
