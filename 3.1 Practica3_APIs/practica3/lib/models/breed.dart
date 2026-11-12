@@ -43,6 +43,7 @@ class Breed {
 
     factory Breed.fromJson(String str) => Breed.fromMap(json.decode(str));
 
+    String get fullImageUrl => image.url;
 
     factory Breed.fromMap(Map<String, dynamic> json) => Breed(
         id: json["id"],
