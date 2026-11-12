@@ -44,11 +44,12 @@ class _CustomAppBar extends StatelessWidget {
         title: Container(
           width: double.infinity,
           alignment: Alignment.bottomCenter,
-          color: Colors.black12,
+          color: Colors.black45,
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             breed.name,
-            style: TextStyle(fontSize: 16),
+            style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
+          
           ),
         ),
         background: FadeInImage(
@@ -80,7 +81,7 @@ class _PosterAndTitile extends StatelessWidget {
               placeholder: const AssetImage('assets/loading.gif'),
               image: NetworkImage(breed.fullImageUrl), // Imagen del póster real
               height: 150,
-              width: 100, // Definir width previene saltos en el layout al cargar
+              width: 150, // Definir width previene saltos en el layout al cargar
               fit: BoxFit.cover,
             ),
           ),
@@ -97,7 +98,20 @@ class _PosterAndTitile extends StatelessWidget {
                   maxLines: 2,
                 ),
                 Text(
-                  breed.description, // Descripción de la raza
+                  breed.breedGroup ?? 'No group specified', // Grupo de la raza
+                  style: textTheme.titleMedium,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+                Text(
+                  breed.origin ?? 'No origin specified', // Origen de la raza
+                  style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'L. Span: ' + (breed.lifeSpan ?? 'No life Span specified'), // Grupo de la raza
                   style: textTheme.titleMedium,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
@@ -120,10 +134,26 @@ class _Overview extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Text(
-        breed.description, // Descripción de la raza
-        textAlign: TextAlign.justify,
-        style: Theme.of(context).textTheme.titleMedium,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            breed.description, // Descripción de la raza
+            textAlign: TextAlign.justify,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'History', // Historia de la raza
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+          ),
+          Text(
+            breed.history ?? 'No history specified', // Historia de la raza
+            textAlign: TextAlign.justify,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ],
       ),
     );
   }
