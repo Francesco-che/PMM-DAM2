@@ -31,8 +31,8 @@ class CardSwiper extends StatelessWidget {
         child: Swiper(
           itemCount: breeds.length,
           layout: SwiperLayout.STACK,
-          itemWidth: size.width * 0.6,
-          itemHeight: size.height * 0.4,
+          itemWidth: size.width * 0.75,
+          itemHeight: size.height * 0.3,
           itemBuilder: (BuildContext context, int index) {
             final breed = breeds[index];
             // print(breed.name);

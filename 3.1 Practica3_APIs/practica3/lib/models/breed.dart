@@ -9,7 +9,7 @@ class Breed {
     String? origin;
     String? countryCodes;
     String? countryCode;
-    String? description;
+    String description;
     dynamic bredFor;
     dynamic perfectFor;
     String? breedGroup;

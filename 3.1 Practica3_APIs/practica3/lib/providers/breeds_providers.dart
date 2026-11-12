@@ -35,7 +35,7 @@ class BreedsProvider extends ChangeNotifier {
 
   getMoreBreeds() async {
     var url = Uri.https(_baseUrl, 'v1/breeds',
-        {'api_key': _apiKey, 'limit': '10', 'page': '0'});
+        {'api_key': _apiKey, 'limit': '20', 'page': '1'});
 
     final response = await http.get(url);
     final List<dynamic> decodedData = convert.jsonDecode(response.body);

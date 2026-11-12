@@ -57,8 +57,8 @@ class _BreedPoster extends StatelessWidget {
               child: FadeInImage(
                 placeholder: const AssetImage('assets/no-image.jpg'),
                 image: NetworkImage(breed.fullImageUrl),
-                width: 130,
-                height: 190,
+                width: 200,
+                height: 150,
                 fit: BoxFit.cover,
               ),
             ),

@@ -5,18 +5,17 @@ import 'package:movies_app/widgets/widgets.dart';
 class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final Movie peli = ModalRoute.of(context)?.settings.arguments as Movie;
+    final Breed raza = ModalRoute.of(context)?.settings.arguments as Breed;
 
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          _CustomAppBar(movie: peli),
+          _CustomAppBar(breed: raza),
           SliverList(
             delegate: SliverChildListDelegate(
               [
-                _PosterAndTitile(movie: peli),
-                _Overview(movie: peli),
-                CastingCards(peli, idMovie: peli.id),
+                _PosterAndTitile(breed: raza),
+                _Overview(breed: raza),
               ],
             ),
           ),
@@ -27,9 +26,9 @@ class DetailsScreen extends StatelessWidget {
 }
 
 class _CustomAppBar extends StatelessWidget {
-  final Movie movie;
+  final Breed breed;
 
-  const _CustomAppBar({required this.movie});
+  const _CustomAppBar({required this.breed});
 
   @override
   Widget build(BuildContext context) {
@@ -48,13 +47,13 @@ class _CustomAppBar extends StatelessWidget {
           color: Colors.black12,
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            movie.title,
+            breed.name,
             style: TextStyle(fontSize: 16),
           ),
         ),
         background: FadeInImage(
           placeholder: AssetImage('assets/loading.gif'),
-          image: NetworkImage('https://image.tmdb.org/t/p/w500${movie.backdropPath}'),
+          image: NetworkImage(breed.fullImageUrl),
           fit: BoxFit.cover,
         ),
       ),
@@ -63,9 +62,9 @@ class _CustomAppBar extends StatelessWidget {
 }
 
 class _PosterAndTitile extends StatelessWidget {
-  final Movie movie;
+  final Breed breed;
 
-  const _PosterAndTitile({required this.movie});
+  const _PosterAndTitile({required this.breed});
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +78,7 @@ class _PosterAndTitile extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             child: FadeInImage(
               placeholder: const AssetImage('assets/loading.gif'),
-              image: NetworkImage(movie.fullPosterPath), // Imagen del póster real
+              image: NetworkImage(breed.fullImageUrl), // Imagen del póster real
               height: 150,
               width: 100, // Definir width previene saltos en el layout al cargar
               fit: BoxFit.cover,
@@ -92,27 +91,17 @@ class _PosterAndTitile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start, // Alineación a la izquierda
               children: [
                 Text(
-                  movie.title, // Título real
+                  breed.name, // Nombre de la raza
                   style: textTheme.headlineSmall,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
                 Text(
-                  movie.originalTitle, // Título original
+                  breed.description, // Descripción de la raza
                   style: textTheme.titleMedium,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
-                Row(
-                  children: [
-                    const Icon(Icons.star_outline, size: 15, color: Colors.grey),
-                    const SizedBox(width: 5),
-                    Text(
-                      movie.voteAverage.toString(), // Nota real casteada a String
-                      style: textTheme.bodySmall,
-                    ),
-                  ],
-                )
               ],
             ),
           )
@@ -123,16 +112,16 @@ class _PosterAndTitile extends StatelessWidget {
 }
 
 class _Overview extends StatelessWidget {
-  final Movie movie;
+  final Breed breed;
 
-  const _Overview({required this.movie});
+  const _Overview({required this.breed});
   
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: Text(
-        movie.overview, // Sinopsis real
+        breed.description, // Descripción de la raza
         textAlign: TextAlign.justify,
         style: Theme.of(context).textTheme.titleMedium,
       ),
