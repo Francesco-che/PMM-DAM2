@@ -105,7 +105,7 @@ class _PosterAndTitile extends StatelessWidget {
                 ),
                 Text(
                   breed.origin ?? 'No origin specified', // Origen de la raza
-                  style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500),
+                  style: TextStyle(color: Colors.deepOrangeAccent, fontWeight: FontWeight.w500),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
@@ -120,7 +120,7 @@ class _PosterAndTitile extends StatelessWidget {
                 // el peso y altura los tuve que poner asi porque no entraba bien en la pantalla y se cortaba el texto.
                 Text(
                   'Peso (kg) / Altura (cm)', // Grupo de la raza
-                  style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(color: Colors.deepOrangeAccent, fontWeight: FontWeight.bold, fontSize: 18),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
@@ -166,7 +166,7 @@ class _Overview extends StatelessWidget {
           Text(
             'History', // Historia de la raza
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.orange),
           ),
           Text(
             breed.history ?? 'No history specified', // Historia de la raza

@@ -30,8 +30,13 @@ class MyApp extends StatelessWidget {
         'home': (BuildContext context) => HomeScreen(),
         'details': (BuildContext context) => DetailsScreen(),
       },
-      theme: ThemeData.light()
-          .copyWith(appBarTheme: const AppBarTheme(color: Colors.indigo)),
+      theme: ThemeData.light().copyWith(
+        scaffoldBackgroundColor: const Color.fromARGB(255, 255, 252, 247), // Cambia el fondo de todas las pantallas
+        appBarTheme: const AppBarTheme(
+          color: Colors.deepOrangeAccent,
+          foregroundColor: Colors.white,
+        ),
+      ),
     );
   }
 }
