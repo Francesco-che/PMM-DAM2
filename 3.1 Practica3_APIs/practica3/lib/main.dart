@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Razas de perros (Breeds API)',
+      title: 'Breeds App',
       initialRoute: 'home',
       routes: {
         'home': (BuildContext context) => HomeScreen(),

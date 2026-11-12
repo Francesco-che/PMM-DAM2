@@ -11,7 +11,7 @@ class HomeScreen extends StatelessWidget {
     // print(breedsProvider.initialBreeds);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cartellera'),
+        title: const Text('Razas de perros (Breeds API)'),
         elevation: 0,
         actions: [
           IconButton(onPressed: () {}, icon: const Icon(Icons.search_outlined))

@@ -107,14 +107,34 @@ class _PosterAndTitile extends StatelessWidget {
                   breed.origin ?? 'No origin specified', // Origen de la raza
                   style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.w500),
                   overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
+                  maxLines: 1,
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'L. Span: ' + (breed.lifeSpan ?? 'No life Span specified'), // Grupo de la raza
+                  breed.lifeSpan ?? 'No life Span specified', // Grupo de la raza
                   style: textTheme.titleMedium,
                   overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
+                  maxLines: 1,
+                ),
+                const SizedBox(height: 5),
+                // el peso y altura los tuve que poner asi porque no entraba bien en la pantalla y se cortaba el texto.
+                Text(
+                  'Peso (kg) / Altura (cm)', // Grupo de la raza
+                  style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 18),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+                Text(
+                  '[' + (breed.weight.metric) + ']', // Grupo de la raza
+                  style: textTheme.titleSmall,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+                Text(
+                  '[' + (breed.height.metric) + ']', // Grupo de la raza
+                  style: textTheme.titleSmall,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
               ],
             ),
