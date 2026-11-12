@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/models/models.dart'; // Asegúrate de importar tus modelos
 
-class MovieSlider extends StatelessWidget {
-  final List<Movie> movies;
+class BreedSlider extends StatelessWidget {
+  final List<Breed> breeds;
   final String? title;
 
-  const MovieSlider({super.key, required this.movies, this.title});
+  const BreedSlider({super.key, required this.breeds, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +28,8 @@ class MovieSlider extends StatelessWidget {
           Expanded(
             child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: movies.length,
-                itemBuilder: (_, int index) => _MoviePoster(movie: movies[index])),
+                itemCount: breeds.length,
+                itemBuilder: (_, int index) => _BreedPoster(breed: breeds[index])),
           )
         ],
       ),
@@ -37,10 +37,10 @@ class MovieSlider extends StatelessWidget {
   }
 }
 
-class _MoviePoster extends StatelessWidget {
-  final Movie movie;
+class _BreedPoster extends StatelessWidget {
+  final Breed breed;
 
-  const _MoviePoster({required this.movie});
+  const _BreedPoster({required this.breed});
 
   @override
   Widget build(BuildContext context) {
@@ -51,12 +51,12 @@ class _MoviePoster extends StatelessWidget {
       child: Column(
         children: [
           GestureDetector(
-            onTap: () => Navigator.pushNamed(context, 'details', arguments: movie),
+            onTap: () => Navigator.pushNamed(context, 'details', arguments: breed),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: FadeInImage(
                 placeholder: const AssetImage('assets/no-image.jpg'),
-                image: NetworkImage(movie.fullPosterPath),
+                image: NetworkImage(breed.fullImageUrl),
                 width: 130,
                 height: 190,
                 fit: BoxFit.cover,
@@ -65,7 +65,7 @@ class _MoviePoster extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            movie.title,
+            breed.name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
