@@ -79,39 +79,39 @@ class _PosterAndTitile extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             child: FadeInImage(
               placeholder: const AssetImage('assets/loading.gif'),
-              image: NetworkImage(breed.fullImageUrl), // Imagen del póster real
+              image: NetworkImage(breed.fullImageUrl),
               height: 150,
-              width: 150, // Definir width previene saltos en el layout al cargar
+              width: 150,
               fit: BoxFit.cover,
             ),
           ),
           const SizedBox(width: 20),
-          // Expanded evita que los textos largos provoquen un error de RenderFlex en la fila
+          
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start, // Alineación a la izquierda
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  breed.name, // Nombre de la raza
+                  breed.name,
                   style: textTheme.headlineSmall,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
                 Text(
-                  breed.breedGroup ?? 'No group specified', // Grupo de la raza
+                  breed.breedGroup ?? 'No group specified',
                   style: textTheme.titleMedium,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
                 Text(
-                  breed.origin ?? 'No origin specified', // Origen de la raza
+                  breed.origin ?? 'No origin specified',
                   style: TextStyle(color: Colors.deepOrangeAccent, fontWeight: FontWeight.w500),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  breed.lifeSpan ?? 'No life Span specified', // Grupo de la raza
+                  breed.lifeSpan ?? 'No life Span specified',
                   style: textTheme.titleMedium,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
